@@ -30,10 +30,12 @@ final class MenuBarController: NSObject {
 
         popover.behavior = .transient
         popover.animates = true
-        popover.contentSize = NSSize(width: 380, height: 430)
+        let preferredHeight = Self.preferredPopoverHeight()
+        popover.contentSize = NSSize(width: 380, height: preferredHeight)
         popover.contentViewController = NSHostingController(
             rootView: PopoverView(
                 store: store,
+                preferredHeight: preferredHeight,
                 onShowSettings: { [weak self] in
                     self?.popover.performClose(nil)
                     self?.onShowSettings()
@@ -45,6 +47,11 @@ final class MenuBarController: NSObject {
             Task { @MainActor in self?.updateTitle() }
         }
         updateTitle()
+    }
+
+    private static func preferredPopoverHeight() -> CGFloat {
+        let availableHeight = NSScreen.main?.visibleFrame.height ?? 900
+        return min(540, max(430, availableHeight * 0.68))
     }
 
     private func updateTitle() {
