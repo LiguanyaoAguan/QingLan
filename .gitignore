@@ -1,3 +1,5 @@
 .DS_Store
 .build/
 轻览.app/
+发布/*.dmg
+Resources/AppIcon/AppIcon.iconset/

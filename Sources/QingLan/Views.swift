@@ -141,6 +141,17 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            Section("通用") {
+                Toggle("登录时自动启动轻览", isOn: Binding(
+                    get: { store.launchAtLoginEnabled },
+                    set: { store.setLaunchAtLogin($0) }
+                ))
+                if let message = store.launchAtLoginError {
+                    Text(message)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
+            }
             Section("菜单栏显示") {
                 Toggle("实时网速（上传与下载）", isOn: $store.showNetwork)
                 Toggle("CPU 使用率", isOn: $store.showCPU)
@@ -156,15 +167,29 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.segmented)
             }
+            Section("关于") {
+                LabeledContent("应用", value: "轻览")
+                LabeledContent("版本", value: appVersion)
+                Text("一款轻量、安静的 Mac 状态栏监控工具。所有系统数据仅在本机读取与展示。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
         .formStyle(.grouped)
         .padding()
-        .frame(width: 440, height: 380)
+        .frame(width: 440, height: 500)
+        .onAppear { store.refreshLaunchAtLoginStatus() }
         .onDisappear { store.start() }
         .onChange(of: store.showNetwork) { _, _ in store.refresh() }
         .onChange(of: store.showCPU) { _, _ in store.refresh() }
         .onChange(of: store.showMemory) { _, _ in store.refresh() }
         .onChange(of: store.showDisk) { _, _ in store.refresh() }
         .onChange(of: store.showBattery) { _, _ in store.refresh() }
+    }
+
+    private var appVersion: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
+        return "\(version)（\(build)）"
     }
 }

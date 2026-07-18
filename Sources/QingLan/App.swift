@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import ServiceManagement
 
 @main
 struct QingLanApp: App {
@@ -34,13 +35,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         let panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 480, height: 460),
+            contentRect: NSRect(x: 0, y: 0, width: 480, height: 560),
             styleMask: [.titled, .closable, .miniaturizable],
             backing: .buffered,
             defer: false
         )
         panel.title = "轻览设置"
-        panel.contentMinSize = NSSize(width: 440, height: 400)
+        panel.contentMinSize = NSSize(width: 440, height: 520)
         panel.isReleasedWhenClosed = false
         panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
@@ -57,6 +58,8 @@ final class MonitorStore: ObservableObject {
     @Published var snapshot = SystemSnapshot()
     @Published var history: [Double] = Array(repeating: 0, count: 60)
     @Published var isSettingsPresented = false
+    @Published private(set) var launchAtLoginEnabled = false
+    @Published var launchAtLoginError: String?
 
     @AppStorage("showNetwork") var showNetwork = true
     @AppStorage("showCPU") var showCPU = false
@@ -67,6 +70,28 @@ final class MonitorStore: ObservableObject {
 
     private let reader = SystemMetricsReader()
     private var timer: Timer?
+
+    init() {
+        refreshLaunchAtLoginStatus()
+    }
+
+    func refreshLaunchAtLoginStatus() {
+        launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
+    }
+
+    func setLaunchAtLogin(_ enabled: Bool) {
+        launchAtLoginError = nil
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            launchAtLoginError = "设置失败：\(error.localizedDescription)"
+        }
+        refreshLaunchAtLoginStatus()
+    }
 
     func start() {
         refresh()

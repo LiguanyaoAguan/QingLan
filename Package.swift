@@ -8,7 +8,10 @@ let package = Package(
         .executableTarget(
             name: "QingLan",
             path: "Sources/QingLan",
-            linkerSettings: [.linkedFramework("IOKit")]
+            linkerSettings: [
+                .linkedFramework("IOKit"),
+                .linkedFramework("ServiceManagement")
+            ]
         )
     ]
 )
