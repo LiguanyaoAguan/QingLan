@@ -24,11 +24,11 @@ struct PopoverView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Image(systemName: "waveform.path.ecg")
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(Color(red: 0.29, green: 0.78, blue: 0.86))
+            Image(nsImage: NSApplication.shared.applicationIconImage)
+                .resizable()
+                .scaledToFit()
                 .frame(width: 32, height: 32)
-                .background(Color(red: 0.29, green: 0.78, blue: 0.86).opacity(0.13), in: RoundedRectangle(cornerRadius: 8))
+                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text("轻览").font(.system(size: 14, weight: .semibold))
                 Text("Mac 状态实时更新").font(.system(size: 11)).foregroundStyle(.secondary)
