@@ -35,14 +35,15 @@ v0.2.1-baseline
 ## 构建
 
 ```bash
-cd /Volumes/guanmac/ClaudeWork/项目/20260718-轻览
+git clone https://github.com/LiguanyaoAguan/QingLan.git
+cd QingLan
 ./build.sh
 ```
 
 产物：
 
 ```text
-/Volumes/guanmac/ClaudeWork/项目/20260718-轻览/轻览.app
+./轻览.app
 ```
 
 生成 DMG 安装包：
