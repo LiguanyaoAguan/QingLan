@@ -2,7 +2,7 @@
 set -euo pipefail
 
 project_dir="${0:A:h}"
-version="1.0.0"
+version="1.0.1"
 release_dir="$project_dir/发布"
 staging_dir="$project_dir/.release-staging"
 dmg_path="$release_dir/轻览-v$version.dmg"
